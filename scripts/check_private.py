@@ -27,7 +27,7 @@ from pathlib import Path
 ALLOW_MARKER = "pxl-allow-private"
 ALLOWED_EMAIL_DOMAINS = re.compile(r"@(example\.(org|com|net)|users\.noreply\.github\.com)$", re.I)
 
-SECRETS = {
+LEAK_PATTERNS = {
     "GitHub token": re.compile(r"\b(gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{40,})\b"),
     "AWS access key": re.compile(r"\b(AKIA|ASIA)[A-Z0-9]{16}\b"),
     "Slack token": re.compile(r"\bxox[abprs]-[A-Za-z0-9-]{10,}\b"),
@@ -107,12 +107,12 @@ def main() -> int:
         for i, line in enumerate(text.splitlines(), 1):
             if ALLOW_MARKER in line:
                 continue
-            for label, rx in SECRETS.items():
+            for label, rx in LEAK_PATTERNS.items():
                 if rx.search(line):
                     problems.append(f"{name}:{i}: possible {label}")
             for m in EMAIL.finditer(line):
                 if not ALLOWED_EMAIL_DOMAINS.search(m.group(0)):
-                    problems.append(f"{name}:{i}: email address {m.group(0)!r} (use example.org placeholders)")
+                    problems.append(f"{name}:{i}: email address (not shown; use example.org placeholders)")
             if LOCAL_PATH.search(line):
                 problems.append(f"{name}:{i}: local file path (link to a public URL instead)")
             if PHONE.search(line):
