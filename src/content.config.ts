@@ -211,6 +211,9 @@ const publicationExtras = defineCollection({
         summaryTranslations: z.object({ es: z.string(), fr: z.string(), ja: z.string() }).partial().optional(),
         figure: altImage(image).optional(),
         videos: z.array(video).default([]),
+        /** Suggested reading for a talk or paper page, in citation form (inline Markdown with links), each with an
+         *  optional one-line note. Shown as a numbered list on the publication's own page. */
+        readingList: z.array(z.object({ cite: z.string().min(1), note: z.string().optional() }).strict()).default([]),
       })
       .strict(),
 });

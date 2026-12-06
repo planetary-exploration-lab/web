@@ -137,6 +137,21 @@
   year: 2026
   publisher: CRC Press
   doi: 10.1201/9781003231509-3
+- id: carr2026-astrobiology
+  type: talk
+  title: 'Astrobiology, Planetary Protection, and Human Space Exploration: How Getting it Wrong Can Guide Us to Getting it
+    Right'
+  authors:
+  - C. E. Carr
+  author_names:
+  - family: Carr
+    given: C. E.
+    initials: CE
+  owner_author: 0
+  venue: Society for Risk Analysis (SRA) Annual Meeting, Atlanta, Georgia (Session M4-F, Risk and Emerging Science)
+  date: '2026-12-07'
+  year: 2026
+  url: https://www.xcdsystem.com/sra/program/Fh1JZ3S/index.cfm?pgid=3108&sid=57741&abid=198991
 - id: carr2026-enterococci
   type: talk
   title: 'Enterococci Evolution in Space: Environmental Adaptations, Antibiotic Resistance, and Clinical Implications'
@@ -1068,6 +1083,20 @@
   date: 2025-08
   year: 2025
   listed: false
+- id: carr2025-testimony
+  type: testimony
+  title: 'Testimony for the Record, Hearing “Astrobiodefense: Biological Threats and the Next Frontier”'
+  authors:
+  - C. E. Carr
+  author_names:
+  - family: Carr
+    given: C. E.
+    initials: CE
+  owner_author: 0
+  venue: Bipartisan Commission on Biodefense, Washington DC
+  date: '2025-05-08'
+  year: 2025
+  doi: 10.17605/OSF.IO/S5VPD
 - id: carr2025-venus-clouds
   type: white-paper
   title: The Venus Clouds as an Astrobiological Target and Planetary Exploration Testbed

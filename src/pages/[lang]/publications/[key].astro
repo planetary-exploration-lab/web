@@ -6,6 +6,7 @@ import { loadData, type PubWithExtras } from '../../../lib/data';
 import PubIds from '../../../components/PubIds.astro';
 import { citeDate, pubGroup, pubLinks, venueDetail } from '../../../lib/pubs';
 import { localeUrl } from '../../../lib/url';
+import { inline } from '../../../lib/inline';
 
 export async function getStaticPaths() {
   const { publications } = await loadData();
@@ -33,6 +34,12 @@ const projects = data.projectsFor(pub.extras?.projects ?? []);
     <p><PubIds pub={pub} /></p>
     {links.length > 0 && <ul>{links.map((l) => <li><a href={l.href}>{l.text}</a></li>)}</ul>}
     {pub.extras?.summary && (<><h2>{t(ui, 'pubs.summary')}</h2><p>{pub.extras.summary}</p></>)}
+    {(pub.extras?.readingList.length ?? 0) > 0 && (
+      <><h2>{t(ui, 'pubs.readingList')}</h2>
+      <ol class="reading-list">{pub.extras!.readingList.map((r) => (
+        <li><span set:html={inline(r.cite)} />{r.note && <span class="muted" set:html={` ${inline(r.note)}`} />}</li>
+      ))}</ol></>
+    )}
     {projects.length > 0 && (
       <><h2>{t(ui, 'nav.projects')}</h2>
       <ul>{projects.map((p) => <li><a href={localeUrl(lang, `projects/${p.id}/`)}>{p.data.title}</a></li>)}</ul></>
