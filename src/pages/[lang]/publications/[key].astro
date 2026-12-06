@@ -40,6 +40,10 @@ const projects = data.projectsFor(pub.extras?.projects ?? []);
         <li><span set:html={inline(r.cite)} />{r.note && <span class="muted" set:html={` ${inline(r.note)}`} />}</li>
       ))}</ol></>
     )}
+    {(pub.extras?.seeAlso.length ?? 0) > 0 && (
+      <><h2>{t(ui, 'pubs.seeAlso')}</h2>
+      <ul>{pub.extras!.seeAlso.map((x) => <li set:html={inline(x)} />)}</ul></>
+    )}
     {projects.length > 0 && (
       <><h2>{t(ui, 'nav.projects')}</h2>
       <ul>{projects.map((p) => <li><a href={localeUrl(lang, `projects/${p.id}/`)}>{p.data.title}</a></li>)}</ul></>

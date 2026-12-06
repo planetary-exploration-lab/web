@@ -213,6 +213,9 @@ const publicationExtras = defineCollection({
         videos: z.array(video).default([]),
         /** Suggested reading for a talk or paper page, in citation form (inline Markdown with links), each with an
          *  optional one-line note. Shown as a numbered list on the publication's own page. */
+        /** Related items listed on the publication's own page without a page of their own (for example a panel at
+         *  the same meeting), in citation form (inline Markdown with links). */
+        seeAlso: z.array(z.string().min(1)).default([]),
         readingList: z.array(z.object({ cite: z.string().min(1), note: z.string().optional() }).strict()).default([]),
       })
       .strict(),
