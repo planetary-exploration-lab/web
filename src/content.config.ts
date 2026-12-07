@@ -211,12 +211,21 @@ const publicationExtras = defineCollection({
         summaryTranslations: z.object({ es: z.string(), fr: z.string(), ja: z.string() }).partial().optional(),
         figure: altImage(image).optional(),
         videos: z.array(video).default([]),
-        /** Suggested reading for a talk or paper page, in citation form (inline Markdown with links), each with an
-         *  optional one-line note. Shown as a numbered list on the publication's own page. */
         /** Related items listed on the publication's own page without a page of their own (for example a panel at
          *  the same meeting), in citation form (inline Markdown with links). */
         seeAlso: z.array(z.string().min(1)).default([]),
-        readingList: z.array(z.object({ cite: z.string().min(1), note: z.string().optional() }).strict()).default([]),
+        /** Suggested reading for a talk or paper page, in groups with an optional heading. Each item is a citation in
+         *  inline Markdown with links, plus an optional one-line note. Numbering runs on across groups. */
+        readingList: z
+          .array(
+            z
+              .object({
+                heading: z.string().min(1).optional(),
+                items: z.array(z.object({ cite: z.string().min(1), note: z.string().optional() }).strict()).min(1),
+              })
+              .strict(),
+          )
+          .default([]),
       })
       .strict(),
 });

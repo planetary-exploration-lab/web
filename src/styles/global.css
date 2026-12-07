@@ -108,6 +108,8 @@ main a { overflow-wrap: anywhere; }
 .pubs-featured li { border-left: 3px solid var(--rule); padding-left: 1rem; }
 .pubs-featured p { margin: 0.25rem 0; }
 .pub-summary { color: var(--text-muted); }
+.reading-list li { margin-bottom: 0.5rem; }
+.reading-list .rl-note { display: block; color: var(--text-muted); }
 details > summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; color: var(--link); }
 .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; list-style: none; padding: 0; margin: 0.5rem 0; }
 .tags li { font-size: 0.85rem; border: 1px solid var(--rule); border-radius: 999px; padding: 0.1rem 0.6rem; }

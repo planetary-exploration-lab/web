@@ -21,6 +21,13 @@ const d = pub.data;
 const detail = venueDetail(pub);
 const links = pubLinks(pub);
 const projects = data.projectsFor(pub.extras?.projects ?? []);
+// Reading-list groups, each numbered on from the one before.
+let readingCount = 0;
+const readingList = (pub.extras?.readingList ?? []).map((g) => {
+  const start = readingCount + 1;
+  readingCount += g.items.length;
+  return { ...g, start };
+});
 ---
 <Base lang={lang} contentLang={ui} title={d.title} description={d.venue ? `${d.venue}, ${d.year}` : String(d.year)} section="publications">
   <article class="wide">
@@ -34,11 +41,14 @@ const projects = data.projectsFor(pub.extras?.projects ?? []);
     <p><PubIds pub={pub} /></p>
     {links.length > 0 && <ul>{links.map((l) => <li><a href={l.href}>{l.text}</a></li>)}</ul>}
     {pub.extras?.summary && (<><h2>{t(ui, 'pubs.summary')}</h2><p>{pub.extras.summary}</p></>)}
-    {(pub.extras?.readingList.length ?? 0) > 0 && (
+    {readingList.length > 0 && (
       <><h2>{t(ui, 'pubs.readingList')}</h2>
-      <ol class="reading-list">{pub.extras!.readingList.map((r) => (
-        <li><span set:html={inline(r.cite)} />{r.note && <span class="muted" set:html={` ${inline(r.note)}`} />}</li>
-      ))}</ol></>
+      {readingList.map((g) => (
+        <>{g.heading && <h3>{g.heading}</h3>}
+        <ol class="reading-list" start={g.start}>{g.items.map((r) => (
+          <li><span set:html={inline(r.cite)} />{r.note && <span class="rl-note" set:html={inline(r.note)} />}</li>
+        ))}</ol></>
+      ))}</>
     )}
     {(pub.extras?.seeAlso.length ?? 0) > 0 && (
       <><h2>{t(ui, 'pubs.seeAlso')}</h2>
