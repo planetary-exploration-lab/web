@@ -152,6 +152,9 @@
   date: '2026-12-07'
   year: 2026
   url: https://www.xcdsystem.com/sra/program/Fh1JZ3S/index.cfm?pgid=3108&sid=57741&abid=198991
+  links:
+  - kind: slides
+    url: https://doi.org/10.5281/zenodo.24913690
 - id: carr2026-enterococci
   type: talk
   title: 'Enterococci Evolution in Space: Environmental Adaptations, Antibiotic Resistance, and Clinical Implications'
