@@ -2,3 +2,34 @@ priority: 1
 summary: Contributed talk at the Society for Risk Analysis Annual Meeting. To find life beyond Earth we must accept some false positives, being open to error in inverse proportion to the consequences; risk-based planetary protection, already applied to Europa Clipper, will be needed for human exploration of the Moon and Mars.
 seeAlso:
   - 'Carr CE. Space Risks: Missions to the Moon and Mars. Invited roundtable, Society for Risk Analysis (SRA) Annual Meeting, Atlanta, Georgia (Roundtable M2-G). 2026 Dec 7. [SRA program](https://www.xcdsystem.com/sra/program/Fh1JZ3S/index.cfm?pgid=3108&sid=57765)'
+readingList:
+  - heading: What each error costs in life detection
+    items:
+      - cite: 'Neveu M, Hays LE, Voytek MA, et al. The Ladder of Life Detection. *Astrobiology*. 2018;18(11):1375–1402. doi: [10.1089/ast.2017.1773](https://doi.org/10.1089/ast.2017.1773)'
+        note: 'Start here: a graded framework for how strong the evidence for life is.'
+      - cite: 'Swets JA, Dawes RM, Monahan J. Psychological science can improve diagnostic decisions. *Psychol Sci Public Interest*. 2000;1(1):1–26. doi: [10.1111/1529-1006.001](https://doi.org/10.1111/1529-1006.001)'
+        note: How to set a decision threshold when misses and false alarms have different costs.
+  - heading: Acceptable risk for sample return
+    items:
+      - cite: 'Kminek G, Benardini JN, Brenker FE, et al. COSPAR Sample Safety Assessment Framework (SSAF). *Astrobiology*. 2022;22(S1). doi: [10.1089/ast.2022.0017](https://doi.org/10.1089/ast.2022.0017)'
+        note: 'Start here: how returned samples could be tested before release.'
+      - cite: 'Adamala KP, Agashe D, Belkaid Y, et al. Confronting risks of mirror life. *Science*. 2024;386(6728):1351–1353. doi: [10.1126/science.ads9158](https://doi.org/10.1126/science.ads9158)'
+        note: Why life with the opposite handedness could evade today's defences.
+  - heading: Risk-based protection for crews
+    items:
+      - cite: 'Spry JA, Siegel B, Bakermans C, et al. Planetary protection knowledge gap closure enabling crewed missions to Mars. *Astrobiology*. 2024;24(3):230–274. doi: [10.1089/ast.2023.0092](https://doi.org/10.1089/ast.2023.0092)'
+        note: 'Start here: the open questions agencies say must be answered first.'
+      - cite: 'McCoy KJ, DiNicola M, Everline C, et al. Europa Clipper planetary protection probabilistic risk assessment summary. *Planet Space Sci*. 2021;196:105139. doi: [10.1016/j.pss.2020.105139](https://doi.org/10.1016/j.pss.2020.105139)'
+        note: A worked example of risk-based planetary protection.
+      - cite: 'Sinibaldi S, Haldemann A. Testing the hypothesis, ‘planetary protection is expensive’ from the European Space Agency perspective. *Philos Trans A Math Phys Eng Sci*. 2026;384(2314):20240431. doi: [10.1098/rsta.2024.0431](https://doi.org/10.1098/rsta.2024.0431)'
+        note: What protection actually costs a mission.
+      - cite: 'Tian M, Yang Y, Qian Y, et al. Rocket exhaust derived surface water migration at lunar landing sites. *J Geophys Res Planets*. 2026;131(4):e2025JE009582. doi: [10.1029/2025JE009582](https://doi.org/10.1029/2025JE009582)'
+        note: 'The Moon as a testbed: what human-scale landers leave behind.'
+  - heading: Policy context and the lab's work
+    items:
+      - cite: 'National Academies of Sciences, Engineering, and Medicine. [A Science Strategy for the Human Exploration of Mars](../nasem2026-science-strategy-mars/). 2026.'
+        note: The science the first human missions to Mars should do.
+      - cite: 'Carr CE. [Testimony for the Record, Hearing “Astrobiodefense: Biological Threats and the Next Frontier”](../carr2025-testimony/). Bipartisan Commission on Biodefense. 2025.'
+        note: Recommendations on astrobiodefense, including returned-sample analysis.
+      - cite: 'Ramírez-Colón JL, Ni Z, Carr CE. [Distinguishing life from non-life via molecular frontier orbital energy gaps](../ramirezcolon2026-distinguishing/). Preprint (in review).'
+        note: 'The lab''s own work on telling life from non-life.'
