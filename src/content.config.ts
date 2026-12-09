@@ -173,8 +173,10 @@ const news = defineCollection({
         /** Display only; every record is kept. feature: listed on the News page; summary: counted in "Earlier
          * coverage", not listed; hidden: kept on record, not shown or counted. */
         tier: z.enum(['feature', 'summary', 'hidden']).default('feature'),
-        /** student / postdoc: an award or fellowship won by a lab member (labelled on the News page). */
-        kind: z.enum(['student', 'postdoc']).optional(),
+        /** student / postdoc: an award or fellowship won by a lab member (labelled on the News page).
+         *  community: news from the wider community (School, SSDL), not the lab's own; labelled, and kept off the
+         *  home page's latest news. */
+        kind: z.enum(['student', 'postdoc', 'community']).optional(),
         /** When the source gives only a month or a year: the page shows that much and no day. */
         datePrecision: z.enum(['month', 'year']).optional(),
         /** Language of the original piece when not English (title is then an English translation). */

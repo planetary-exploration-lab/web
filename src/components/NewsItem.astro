@@ -20,7 +20,10 @@ const label = new Intl.DateTimeFormat(ui, {
   ...(datePrecision ? {} : { day: 'numeric' }),
   ...(withYear || datePrecision === 'year' ? { year: 'numeric' } : {}),
 }).format(date);
-const tag = kind === 'student' ? t(ui, 'news.studentAward') : kind === 'postdoc' ? t(ui, 'news.postdocAward') : undefined;
+const tag = kind === 'student' ? t(ui, 'news.studentAward')
+  : kind === 'postdoc' ? t(ui, 'news.postdocAward')
+  : kind === 'community' ? t(ui, 'news.community')
+  : undefined;
 const meta = [source, author].filter(Boolean).join(' · ');
 ---
 <li class:list={["news-item", { "news-item-year": withYear }]} id={`n-${item.id}`}>
