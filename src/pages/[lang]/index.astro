@@ -24,7 +24,8 @@ const lang = Astro.params.lang as Locale;
 const ui: Locale = 'en'; // Home page content is English only for now.
 const { projects, news } = await loadData();
 const featured = projects.filter((p) => p.data.status === 'active').slice(0, 6);
-const latest = news.filter((n) => n.data.tier === 'feature').slice(0, 5);
+// The lab's own news only: community items (School, SSDL) appear on the News page, not here.
+const latest = news.filter((n) => n.data.tier === 'feature' && n.data.kind !== 'community').slice(0, 5);
 const areas = [
   { key: 'instrumentation', img: instrumentation, alt: 'Collage of life-detection instruments: biological and solid-state nanopores (SETG), the BOOST organics trap, and the ELIE nanogap detector, set against Mars and icy moons.', text: 'Sensitive, specific, and agnostic methods for life detection, with a focus on single-molecule detection.' },
   { key: 'flight', img: flight, alt: 'Overview of flight projects: Enterococcus experiments on the International Space Station, the BioX2 payload, Deep Space Radiation Genomics on Artemis I, and the Rocket Lab mission to Venus.', text: 'Payloads and experiments for the International Space Station, a mission to Venus, and more.' },
