@@ -18,7 +18,7 @@ gallery:
 facts:
   pi: "Prof. Sara Seager (MIT)"
   coi: "Prof. Christopher E. Carr (Georgia Tech)"
-  collaborators: "See the [full team list](https://venuscloudlife.com/team/), with gratitude to many other extended team members and contributors."
+  collaborators: "See the [full team list](https://www.morningstarmissions.space/missionteams), with gratitude to many other extended team members and contributors."
   dates: "January 2021 to present"
   status: "Instrument in validation; Rocket Lab Mission to Venus planned to launch no earlier than 2027"
   launch: "Rocket Lab (first mission)"
