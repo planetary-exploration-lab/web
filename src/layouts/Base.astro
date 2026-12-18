@@ -2,7 +2,7 @@
 import '../styles/global.css';
 import LangSwitcher from '../components/LangSwitcher.astro';
 import T from '../components/T.astro';
-import { LOCALES, t, type Locale } from '../i18n';
+import { t, type Locale } from '../i18n';
 import { localeUrl, switchLocale } from '../lib/url';
 
 interface Props {
@@ -13,11 +13,20 @@ interface Props {
   contentLang?: Locale;
   /** Nav item to mark as current. */
   section?: 'home' | 'projects' | 'people' | 'publications' | 'gallery' | 'news' | 'contact';
+  /**
+   * Locales this page's content really exists in (default: English only). hreflang links list
+   * these, and only when there is more than one. Must match pageLocales() used by sitemap.xml.
+   */
+  locales?: readonly Locale[];
   /** Pages with no stable URL (404) skip canonical and hreflang links. */
   noAlternates?: boolean;
 }
-const { lang, title, description, contentLang = 'en', section, noAlternates = false } = Astro.props;
+const { lang, title, description, contentLang = 'en', locales = ['en'], section, noAlternates = false } = Astro.props;
 const fallback = contentLang !== lang;
+// A fallback page (English content under another locale's chrome) is a duplicate of the page in its
+// content language, so it names that page as canonical and carries no hreflang links.
+const canonicalPath = switchLocale(Astro.url.pathname, contentLang);
+const alternates = !fallback && locales.length > 1 ? locales : [];
 const siteName = t('en', 'site.name');
 const pageTitle = section === 'home' ? siteName : `${title} | ${siteName}`;
 const abs = (path: string) => new URL(path, Astro.site).href;
@@ -64,9 +73,9 @@ const ogImage = abs(`${base}og.png`);
     {!indexing && <meta name="robots" content="noindex, nofollow" />}
     {!noAlternates && (
       <>
-        <link rel="canonical" href={abs(Astro.url.pathname)} />
-        {LOCALES.map((l) => <link rel="alternate" hreflang={l} href={abs(switchLocale(Astro.url.pathname, l))} />)}
-        <link rel="alternate" hreflang="x-default" href={abs(switchLocale(Astro.url.pathname, 'en'))} />
+        <link rel="canonical" href={abs(canonicalPath)} />
+        {alternates.map((l) => <link rel="alternate" hreflang={l} href={abs(switchLocale(Astro.url.pathname, l))} />)}
+        {alternates.length > 0 && <link rel="alternate" hreflang="x-default" href={abs(switchLocale(Astro.url.pathname, 'en'))} />}
       </>
     )}
     <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml" />
@@ -76,7 +85,7 @@ const ogImage = abs(`${base}og.png`);
     <meta property="og:title" content={pageTitle} />
     {description && <meta property="og:description" content={description} />}
     <meta property="og:type" content="website" />
-    {!noAlternates && <meta property="og:url" content={abs(Astro.url.pathname)} />}
+    {!noAlternates && <meta property="og:url" content={abs(canonicalPath)} />}
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
