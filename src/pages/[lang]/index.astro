@@ -23,7 +23,13 @@ export const getStaticPaths = localePaths;
 const lang = Astro.params.lang as Locale;
 const ui: Locale = 'en'; // Home page content is English only for now.
 const { projects, news } = await loadData();
-const featured = projects.filter((p) => p.data.status === 'active').slice(0, 6);
+// Projects shown on the home page, in order. The build fails if one is missing or no longer active.
+const HOME_PROJECTS = ['beacon', 'elie', 'entero', 'morning-star', 'venus-sample-return', 'venusian'];
+const featured = HOME_PROJECTS.map((id) => {
+  const p = projects.find((x) => x.id === id);
+  if (!p || p.data.status !== 'active') throw new Error(`Home page project "${id}" is missing or not active`);
+  return p;
+});
 // The lab's own news only: community items (School, SSDL) appear on the News page, not here.
 const latest = news.filter((n) => n.data.tier === 'feature' && n.data.kind !== 'community').slice(0, 5);
 const areas = [
