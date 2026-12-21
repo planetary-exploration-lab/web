@@ -59,6 +59,7 @@ class Page(HTMLParser):
         self._in_style = False
         self._a_text: list[str] | None = None  # text of the <a> being parsed
         self.url_link_texts: list[str] = []  # links whose visible text is a bare URL (WCAG 2.4.4, style guide)
+        self.canonical: str | None = None
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         a = {k: (v or "") for k, v in attrs}
@@ -95,6 +96,8 @@ class Page(HTMLParser):
                     self.links.append(u)
                 elif tag == "link" and a.get("rel", "") in ("canonical", "alternate"):
                     self.links.append(u)
+                    if a.get("rel") == "canonical":
+                        self.canonical = u
                 else:
                     self.loads.append((f"{tag}.{k}", u))
 
@@ -188,6 +191,22 @@ def main() -> int:
             elif frag and target.suffix == ".html" and frag not in pages[target].ids:
                 errors.append(f"{name}: link {u} points to missing #{frag}")
 
+    # Canonical links must name a page that is its own canonical (no chains), and the sitemap may list
+    # only such pages, so search engines are never sent to a duplicate (e.g. an untranslated copy).
+    def self_canonical(target: Path | None) -> bool:
+        if target is None or target not in pages or pages[target].canonical is None:
+            return False
+        return resolve(pages[target].canonical, target)[0] == target
+
+    for f, p in pages.items():
+        if p.canonical is not None and not self_canonical(resolve(p.canonical, f)[0]):
+            errors.append(f"{f.relative_to(dist)}: canonical {p.canonical} is not itself a canonical page")
+    sitemap = dist / "sitemap.xml"
+    if sitemap.is_file():
+        for loc in re.findall(r"<loc>([^<]+)</loc>", sitemap.read_text("utf-8")):
+            if not self_canonical(resolve(loc, sitemap)[0]):
+                errors.append(f"sitemap.xml: {loc} is not a canonical page")
+
     # Privacy guard: start and end dates in people records are private and must never be served.
     # Runs when the private records are available (deploy build); fixtures are fake but checked too.
     people_dir = Path(os.environ.get("PEOPLE_DIR", "fixtures/people"))
@@ -218,7 +237,7 @@ def main() -> int:
         for e in errors:
             print("  " + e)
         return 1
-    print(f"check_dist: {len(pages)} pages OK (origins, internal links, lang, alt, CSP, contact links)")
+    print(f"check_dist: {len(pages)} pages OK (origins, internal links, canonicals, lang, alt, CSP, contact links)")
     return 0
 
 

@@ -5,6 +5,7 @@ import Base from '../../../layouts/Base.astro';
 import { t, type Locale } from '../../../i18n';
 import { loadData, type Project } from '../../../lib/data';
 import { localeUrl } from '../../../lib/url';
+import { pageLocales } from '../../../lib/pages';
 import { inline } from '../../../lib/inline';
 import PubItem from '../../../components/PubItem.astro';
 import { PRESENTATION_TYPES } from '../../../lib/pubs';
@@ -32,7 +33,7 @@ const facts: [string, string][] = [
     .map((k) => [t(ui, `projects.facts.${k}`), f[k] as string] as [string, string]),
 ];
 ---
-<Base lang={lang} contentLang={ui} title={tr?.title ?? d.title} description={tr?.summary ?? d.summary} section="projects">
+<Base lang={lang} contentLang={ui} locales={pageLocales(data, `projects/${project.id}/`)} title={tr?.title ?? d.title} description={tr?.summary ?? d.summary} section="projects">
   <article>
     <p class="eyebrow">{d.shortName} · {t(ui, `projects.status.${d.status}`)}</p>
     <h1>{tr?.title ?? d.title}</h1>
