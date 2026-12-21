@@ -19,14 +19,14 @@
     "check:private": "python3 -I scripts/check_private.py"
   },
   "dependencies": {
-    "astro": "7.4.14"
+    "astro": "7.5.0"
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",
     "@axe-core/playwright": "4.14.1",
-    "@types/node": "26.6.11",
-    "html-validate": "11.25.0",
-    "playwright": "1.65.2",
+    "@types/node": "26.6.12",
+    "html-validate": "11.28.0",
+    "playwright": "1.66.0",
     "typescript": "6.0.3"
   }
 }
