@@ -16,7 +16,7 @@ gallery:
     alt: "Chart of the Venus atmosphere by altitude, temperature, and pressure, marking the temperate cloud zone and key gases."
     caption: "Venus atmospheric chemistry."
 facts:
-  pi: "Prof. Sara Seager (MIT)"
+  pi: "Prof. Sara Seager (University of Toronto)"
   coi: "Prof. Christopher E. Carr (Georgia Tech)"
   collaborators: "See the [full team list](https://www.morningstarmissions.space/missionteams), with gratitude to many other extended team members and contributors."
   dates: "January 2021 to present"
