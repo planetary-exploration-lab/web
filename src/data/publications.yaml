@@ -3529,7 +3529,6 @@
   year: 2023
   number: NTRS 20250005767
   url: https://ntrs.nasa.gov/citations/20250005767
-  listed: false
 - id: agrawal2022-mission
   type: journal-article
   title: Mission Architecture to Characterize Habitability of Venus Cloud Layers via an Aerial Platform
